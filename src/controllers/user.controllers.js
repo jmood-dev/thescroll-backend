@@ -455,7 +455,7 @@ const signOutUser = async (req, res) => {
 
 const getCurrentUser = async (req, res) => {
   console.log("getCurrentUser called")
-  const currentUser = req.user
+  const currentUser = {...req.user, _id: req._id}
   res.json({
     status: 'SUCCESS',
     user: currentUser
