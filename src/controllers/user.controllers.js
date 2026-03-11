@@ -180,6 +180,7 @@ const signInUser = async (req, res) => {
       status: 'SUCCESS',
       message: 'User logged in successfully!',
       user: {
+        _id,
         username: user.username,
         displayName,
         profileImg: process.env.BASE_URL + "/uploads/" + profileImg
@@ -249,6 +250,7 @@ const updateCredentials = async (req, res) => {
     }
     await user.save()
     await Invalidation.findOneAndUpdate({userId: user.id}, {userId: user.id, minIat: Date.now()}, {upsert: true})
+    res.clearCookie('token')
     
     res.json({
       status: 'SUCCESS',
