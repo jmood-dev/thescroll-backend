@@ -15,10 +15,10 @@ const fetchUsers = async (req, res) => {
     if (req.path.slice(-5) == "/full") {
       users = await User.find({_id: id}).select("-password")
     } else {
-      users = await User.find({_id: id}).select('username displayName bio job location link profileImg headerImg')
+      users = await User.find({_id: id}).select('username displayName bio job location link profileImg headerImg followerCount following pinnedPost createdAt')
     }
   } else {
-    users = await User.find().select('username displayName bio job location link profileImg headerImg')
+    users = await User.find().select('username displayName bio job location link profileImg headerImg followerCount following pinnedPost createdAt')
   }
   users.map(user => {
     if (user.profileImg) {
