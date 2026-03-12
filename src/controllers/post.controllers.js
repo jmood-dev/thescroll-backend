@@ -41,10 +41,10 @@ const fetchPosts = async (req, res) => {
     authorArray.push(...currentUser.following)
   }
 
-  let posts
+  let posts = []
   if (authorArray.length > 0) {
     posts = await postModelType.find({author: {$in: authorArray}}).populate('author', 'username displayName').populate('likes', 'username displayName')
-  } else {
+  } else if ((!following || !strBool(following)) && !list ) {
     posts = await postModelType.find().populate('author', 'username displayName').populate('likes', 'username displayName')
   }
 

@@ -8,10 +8,10 @@ const List = require('../models/list.models')
 //middleware will be applied to all routes in this file
 router.use(isAuthenticated)
 
-router.get('/lists', fetchLists)
-router.post('/lists', createList)
-router.patch('/lists/:id', isResourceOwner(List, "owner"), updateList)
-router.delete('/lists/:id', isResourceOwner(List, "owner"), deleteList)
-router.post('/lists/:id/members', isResourceOwner(List, "owner"), memberListAction)
+router.get('/', fetchLists)
+router.post('/', createList)
+router.patch('/:id', isResourceOwner(List, "owner"), updateList)
+router.delete('/:id', isResourceOwner(List, "owner"), deleteList)
+router.post('/:id/members', isResourceOwner(List, "owner"), memberListAction)
 
 module.exports = router
