@@ -9,7 +9,7 @@ const { strBool } = require('../util/utils')
 
 const fetchPosts = async (req, res) => {
   const {author, type, list, following} = req.query
-  
+
   if (!req._id && (req.query.list || req.query.following)) {
     return res.status(401).json({
       status: 'FAILED',
@@ -69,7 +69,7 @@ const fetchPosts = async (req, res) => {
 }
 
 const fetchPost = async (req, res) => {
-  const post = await Post.findById(req.params.id)
+  const post = await Post.findById(req.params.id).populate('author', 'username displayName').populate('likes', 'username displayName')
   if (!post) {
     res.status(404).json({
       status: 'FAILED',
