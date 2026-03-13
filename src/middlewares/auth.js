@@ -22,15 +22,16 @@ const isAuthenticated = async (req, res, next) => {
       return res.status(401).send("Token is expired. Please sign in again.")
     }
 
-    const currentUser = await User.findById(_id).select('username displayName profileImg savedPosts')
-    const { username, displayName, profileImg, savedPosts } = currentUser
+    const currentUser = await User.findById(_id).select('username displayName profileImg savedPosts following')
+    const { username, displayName, profileImg, savedPosts, following } = currentUser
 
     req._id = _id
     req.user = {
       username: username,
       fullName: displayName,
       profileImg: process.env.BASE_URL + "/uploads/" + profileImg,
-      savedPosts
+      savedPosts,
+      following
     }
     next()
   } catch (error) {
