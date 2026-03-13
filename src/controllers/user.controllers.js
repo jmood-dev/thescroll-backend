@@ -432,7 +432,14 @@ const deleteUser = async (req, res) => {
 
 const fetchSavedPosts = async (req, res) => {
   const {id} = req.params
-  let user = await User.findById(id).select('savedPosts').populate('savedPosts')
+  let user = await User.findById(id).select('savedPosts').populate({
+    path: 'savedPosts',
+    populate: {
+      path: 'author',
+      model: 'User',
+      select: 'username displayName'
+    }
+  })
   
   try {
     res.json({
@@ -456,7 +463,6 @@ const signOutUser = async (req, res) => {
 }
 
 const getCurrentUser = async (req, res) => {
-  console.log("getCurrentUser called")
   const currentUser = {...req.user, _id: req._id}
   res.json({
     status: 'SUCCESS',

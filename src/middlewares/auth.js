@@ -7,7 +7,6 @@ const Invalidation = require('../models/invalidation.models')
 
 //Authentication middleware
 const isAuthenticated = async (req, res, next) => {
-  console.log("isAuthenticated middleware called 2")
 
   if (!strBool(process.env.AUTH)) {
       req._id = (await User.findOne({username: req.headers.username}))._id
@@ -23,15 +22,15 @@ const isAuthenticated = async (req, res, next) => {
       return res.status(401).send("Token is expired. Please sign in again.")
     }
 
-    const currentUser = await User.findById(_id).select('username displayName profileImg')
-    console.log(currentUser)
-    const { username, displayName, profileImg } = currentUser
+    const currentUser = await User.findById(_id).select('username displayName profileImg savedPosts')
+    const { username, displayName, profileImg, savedPosts } = currentUser
 
     req._id = _id
     req.user = {
       username: username,
       fullName: displayName,
-      profileImg: process.env.BASE_URL + "/uploads/" + profileImg
+      profileImg: process.env.BASE_URL + "/uploads/" + profileImg,
+      savedPosts
     }
     next()
   } catch (error) {
@@ -46,7 +45,7 @@ const optionalAuthentication = async (req, res, next) => {
     next()
     return
   }
-  const {token} = req.headers
+  const {token} = req.cookies
   if (token) {
     try {
       const {_id} = jwt.verify(token, process.env.JWT_SECRET_KEY)

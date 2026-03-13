@@ -71,7 +71,7 @@ const fetchPosts = async (req, res) => {
 const fetchPost = async (req, res) => {
   const post = await Post.findById(req.params.id).populate('author', 'username displayName').populate('likes', 'username displayName')
   if (!post) {
-    res.status(404).json({
+    return res.status(404).json({
       status: 'FAILED',
       message: 'Cannot find post'
     })
