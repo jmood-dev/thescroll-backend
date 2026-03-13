@@ -13,7 +13,12 @@ const fetchLists = async (req, res) => {
     })
   }
 
-  const lists = await List.find({owner: currentUser}).populate("members", "username displayName")
+  const lists = await List.find({owner: currentUser}).populate("members", "username displayName profileImg _id")
+  lists.forEach(l => {
+    l.members.forEach(m => {
+      m.profileImg = process.env.BASE_URL + "/uploads/" + m.profileImg
+    })
+  })
   try {
     res.json({
       status: 'SUCCESS',

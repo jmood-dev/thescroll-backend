@@ -19,7 +19,11 @@ const fetchMessages = async (req, res) => {
     ]}
   }
 
-  const messages = await Message.find(query).populate("sender", "username displayName").populate("recipient", "username displayName")
+  const messages = await Message.find(query).populate("sender", "username displayName profileImg _id").populate("recipient", "username displayName profileImg _id")
+  messages.forEach(m => {
+    m.sender.profileImg = process.env.BASE_URL + "/uploads/" + m.sender.profileImg
+    m.recipient.profileImg = process.env.BASE_URL + "/uploads/" + m.recipient.profileImg
+  })
   try {
     res.json({
       status: 'SUCCESS',

@@ -43,14 +43,17 @@ const fetchPosts = async (req, res) => {
 
   let posts = []
   if (authorArray.length > 0) {
-    posts = await postModelType.find({author: {$in: authorArray}}).populate('author', 'username displayName').populate('likes', 'username displayName')
+    posts = await postModelType.find({author: {$in: authorArray}}).populate('author', 'username displayName profileImg _id').populate('likes', 'username displayName')
   } else if ((!following || !strBool(following)) && !list ) {
-    posts = await postModelType.find().populate('author', 'username displayName').populate('likes', 'username displayName')
+    posts = await postModelType.find().populate('author', 'username displayName profileImg _id').populate('likes', 'username displayName')
   }
 
   for (let post of posts) {
     for (let i = 0; i < post.images.length; i++) {
       post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
+    }
+    if (post.author.profileImg) {
+      post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
     }
   }
 
@@ -69,12 +72,18 @@ const fetchPosts = async (req, res) => {
 }
 
 const fetchPost = async (req, res) => {
-  const post = await Post.findById(req.params.id).populate('author', 'username displayName').populate('likes', 'username displayName')
+  const post = await Post.findById(req.params.id).populate('author', 'username displayName profileImg _id').populate('likes', 'username displayName')
   if (!post) {
     return res.status(404).json({
       status: 'FAILED',
       message: 'Cannot find post'
     })
+  }
+  for (let i = 0; i < post.images.length; i++) {
+    post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
+  }
+  if (post.author.profileImg) {
+    post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
   }
   
   try {
@@ -94,11 +103,14 @@ const fetchPost = async (req, res) => {
 const fetchCommentsOfPost = async (req, res) => {
   const {id} = req.params
   
-  const posts = await Comment.find({parentPost: id}).populate('author', 'username displayName')
+  const posts = await Comment.find({parentPost: id}).populate('author', 'username displayName profileImg _id')
 
   for (let post of posts) {
     for (let i = 0; i < post.images.length; i++) {
       post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
+    }
+    if (post.author.profileImg) {
+      post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
     }
   }
   

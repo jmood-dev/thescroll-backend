@@ -437,9 +437,17 @@ const fetchSavedPosts = async (req, res) => {
     populate: {
       path: 'author',
       model: 'User',
-      select: 'username displayName'
+      select: 'username displayName profileImg _id'
     }
   })
+  for (let post of user.savedPosts) {
+    for (let i = 0; i < post.images.length; i++) {
+      post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
+    }
+    if (post.author.profileImg) {
+      post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
+    }
+  }
   
   try {
     res.json({
