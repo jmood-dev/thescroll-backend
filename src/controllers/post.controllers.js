@@ -52,7 +52,7 @@ const fetchPosts = async (req, res) => {
     for (let i = 0; i < post.images.length; i++) {
       post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
     }
-    if (post.author.profileImg) {
+    if (post.author.profileImg && !post.author.profileImg.startsWith(process.env.BASE_URL + "/uploads/")) {
       post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
     }
   }
@@ -82,7 +82,7 @@ const fetchPost = async (req, res) => {
   for (let i = 0; i < post.images.length; i++) {
     post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
   }
-  if (post.author.profileImg) {
+  if (post.author.profileImg && !post.author.profileImg.startsWith(process.env.BASE_URL + "/uploads/")) {
     post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
   }
   
@@ -109,7 +109,7 @@ const fetchCommentsOfPost = async (req, res) => {
     for (let i = 0; i < post.images.length; i++) {
       post.images[i] = process.env.BASE_URL + "/uploads/" + post.images[i]
     }
-    if (post.author.profileImg) {
+    if (post.author.profileImg && !post.author.profileImg.startsWith(process.env.BASE_URL + "/uploads/")) {
       post.author.profileImg = process.env.BASE_URL + "/uploads/" + post.author.profileImg
     }
   }
