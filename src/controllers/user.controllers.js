@@ -171,7 +171,7 @@ const signInUser = async (req, res) => {
       })
     }
 
-    const {_id, displayName, profileImg} = user
+    const {_id, displayName, profileImg, savedPosts} = user
     const expiryInSeconds = 24*60*60
     const token = jwt.sign({_id}, process.env.JWT_SECRET_KEY, {expiresIn: expiryInSeconds})
     res.cookie('token', token, {maxAge: expiryInSeconds*1000})
@@ -183,7 +183,8 @@ const signInUser = async (req, res) => {
         _id,
         username: user.username,
         displayName,
-        profileImg: process.env.BASE_URL + "/uploads/" + profileImg
+        profileImg: process.env.BASE_URL + "/uploads/" + profileImg,
+        savedPosts
       }
     })
   } catch (error) {
